@@ -11,6 +11,11 @@ public struct AuroraTheme {
     public let text: Color
     public let muted: Color
 
+    // Shared custom typography
+    public var typography: AuroraTypography.Type {
+        AuroraTypography.self
+    }
+
     public init(
         background: Color,
         surface: Color,
@@ -29,6 +34,7 @@ public struct AuroraTheme {
         self.muted = muted
     }
 
+    // Dark premium theme
     public static let midnight = AuroraTheme(
         background: Color(hex: 0x080A12),
         surface: Color(hex: 0x171B2A),
@@ -39,6 +45,7 @@ public struct AuroraTheme {
         muted: Color(hex: 0x9299AD)
     )
 
+    // Ocean theme
     public static let ocean = AuroraTheme(
         background: Color(hex: 0x07131E),
         surface: Color(hex: 0x102A3B),
@@ -49,6 +56,7 @@ public struct AuroraTheme {
         muted: Color(hex: 0x94A3B8)
     )
 
+    // Light theme
     public static let light = AuroraTheme(
         background: Color(hex: 0xF5F6FA),
         surface: .white,
@@ -60,9 +68,10 @@ public struct AuroraTheme {
     )
 }
 
-extension Color {
+// Hex color support
+public extension Color {
 
-    public init(hex: UInt32) {
+    init(hex: UInt32) {
         self.init(
             .sRGB,
             red: Double((hex >> 16) & 0xFF) / 255,
